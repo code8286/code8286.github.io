@@ -1,4 +1,4 @@
-/* A cached, procedural oil-paint night sky. The animation only moves the cache. */
+/* Reference artwork with a cached procedural fallback and looping canvas echoes. */
 (() => {
   'use strict';
 
@@ -11,6 +11,41 @@
   let scene, width = 0, height = 0, scale = 1, frame = 0, lastFrame = 0;
   let twinkles = [];
   let resizeTimer;
+  const artwork = new Image();
+  const artworkURL = new URL('background.jpg', document.currentScript.src);
+
+  function drawArtwork(context, w, h) {
+    // Anchor the crop around the figure and the amber sweep.
+    const zoom = Math.max(w / artwork.naturalWidth, h / artwork.naturalHeight);
+    const artWidth = artwork.naturalWidth * zoom;
+    const artHeight = artwork.naturalHeight * zoom;
+    context.drawImage(artwork, (w - artWidth) * .5, (h - artHeight) * .68, artWidth, artHeight);
+    context.fillStyle = 'rgba(7,8,13,.24)';
+    context.fillRect(0, 0, w, h);
+  }
+
+  function drawLoopEchoes(time) {
+    const cycle = time % 11000 / 11000;
+    const burst = cycle < .14
+      ? 1 - cycle / .14
+      : Math.max(0, 1 - Math.abs(cycle - .63) / .035) * .35;
+
+    if (!burst) return;
+    const step = Math.floor(time / 126);
+    const rng = random(1729 + step % 11);
+    ctx.save();
+    for (let index = 0; index < 6; index++) {
+      const y = height * (.12 + rng() * .76);
+      const band = Math.min(height - y, 2 + rng() * 15);
+      const offset = (rng() - .5) * 38 * burst;
+      for (let repeat = 2; repeat >= 1; repeat--) {
+        ctx.globalAlpha = .32 * burst / repeat;
+        ctx.drawImage(scene, 0, y * scale, scene.width, band * scale,
+          offset * repeat, y + repeat * 1.5, width, band);
+      }
+    }
+    ctx.restore();
+  }
 
   function random(seed) {
     return () => {
@@ -148,6 +183,7 @@
     const dy = Math.cos(drift * .77) * 5;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.drawImage(scene, -12 + dx, -12 + dy, width + 24, height + 24);
+    if (!motion.matches) drawLoopEchoes(time);
     for (const star of twinkles) {
       const pulse = motion.matches ? .28 : .14 + .20 * (1 + Math.sin(time * star.speed + star.phase));
       ctx.fillStyle = `rgba(233,236,255,${pulse})`;
@@ -170,7 +206,8 @@
     scene.height = canvas.height;
     const g = scene.getContext('2d', { alpha: false });
     g.setTransform(scale, 0, 0, scale, 0, 0);
-    paint(g, width, height);
+    if (artwork.naturalWidth) drawArtwork(g, width, height);
+    else paint(g, width, height);
     const rng = random(752004);
     twinkles = Array.from({ length: 18 }, () => ({
       x: rng() * width, y: rng() * height,
@@ -195,5 +232,7 @@
     cancelAnimationFrame(frame);
     render();
   });
+  artwork.addEventListener('load', resize, { once: true });
+  artwork.src = artworkURL.href;
   resize();
 })();

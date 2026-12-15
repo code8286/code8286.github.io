@@ -1,18 +1,18 @@
 window.HOME_DATA = {
   "title": "UNBELONGING",
-  "subtitle": "THE VOID",
-  "eyebrow": "A TESTIMONY TO EXISTENCE",
+  "subtitle": "SOUMYAJIT DEB",
+  "eyebrow": "MY TESTIMONY TO EXISTENCE",
   "tagline": [
-    "built on 8,000 lines of unoptimized css, tears, and bad javascript,",
-    "hosted on github pages because it's free, like my existential dread"
+    "because sometimes the only thing that makes sense is to make something.",
+    "and sometimes the only thing to do is to do nothing."
   ],
   "aboutLabel": "ABOUT ME",
   "aboutMe": {
     "title": "a small signal in a very large silence.",
     "paragraphs": [
-      "Hello, stranger. I’m the person behind this little corner of the internet. I make things, break things, and occasionally leave something working long enough to call it a project.",
+      "Hi, I'm just your atypical 19yr old fresher trying to figure out this constant feeling of outliness. On the days that im not, I spend my life lurking around the internet, and occasionally writing about the things I find there. ",
       "Most days I live somewhere between a half-written thought and an unnecessarily complicated side project. This is where those things end up: experiments, marginal notes, books with too many folded corners, and evidence that I was here.",
-      "I don’t have a grand manifesto. Just a browser, a cold cup of tea, and the stubborn suspicion that making something is a reasonable response to not understanding anything."
+      "Currently, I like to research on GPU kernels, node classifiers and transformers. Obtaining a newfound vigour in yet another uncharted territory, I try to tread carefully around the trenches /s. "
     ],
     "metadata": [
       "STATUS / still figuring it out",
@@ -23,11 +23,11 @@ window.HOME_DATA = {
   "headings": {
     "projects": [
       "PROJECTS",
-      "mostly unfinished & abandoned"
+      "wips like me"
     ],
     "writing": [
-      "PERSONAL WRITING / BLOG",
-      "screaming into a text file"
+      "PERSONAL WRITEUPS / BLOG",
+      "basically screaming into a text file"
     ],
     "interests": [
       "INTERESTS",
