@@ -21,3 +21,12 @@ body{isolation:isolate}
   font-family: 'Bitcount Grid Double', monospace;
 }
 
+
+.linked-card .card-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.linked-card .entry-list a { position: relative; }
+.linked-card:focus-within { outline: 2px solid var(--line); }
+.project:target { outline: 1px dashed var(--line); outline-offset: 4px; }

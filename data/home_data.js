@@ -12,7 +12,7 @@ window.HOME_DATA = {
     "paragraphs": [
       "Hi, I'm just your atypical 19yr old fresher trying to figure out this constant feeling of outliness. On the days that im not, I spend my life lurking around the internet, and occasionally writing about the things I find there. ",
       "Most days I live somewhere between a half-written thought and an unnecessarily complicated side project. This is where those things end up: experiments, marginal notes, books with too many folded corners, and evidence that I was here.",
-      "Currently, I like to research on GPU kernels, node classifiers and transformers. Obtaining a newfound vigour in yet another uncharted territory, I try to tread carefully around the trenches /s. "
+      "Currently, I like to research GPU kernels, node classifiers and transformers. Obtaining a newfound vigour in yet another uncharted territory, I try to tread carefully around the trenches /s. "
     ],
     "metadata": [
       "STATUS / still figuring it out",
@@ -67,5 +67,46 @@ window.HOME_DATA = {
     "workTitle": "THE WORK / an unfinished archive",
     "escapeTitle": "ESCAPE / notes from elsewhere"
   },
-  "footer": "i exist. in thousands of agonies, i exist."
+  "footer": "i exist. in thousands of agonies, i exist.",
+  "projects": [
+    {
+      "id": "void-tracker-js",
+      "title": "void-tracker.js",
+      "description": "a little dashboard for all the nothing happening.",
+      "url": null
+    },
+    {
+      "id": "anxiety-simulator-html",
+      "title": "anxiety-simulator.html",
+      "description": "like real life, but with a refresh button.",
+      "url": null
+    },
+    {
+      "id": "failed-ideas",
+      "title": "failed-ideas/",
+      "description": "an archive of very promising first afternoons.",
+      "url": null
+    },
+    {
+      "id": "css-disaster-zone",
+      "title": "css-disaster-zone/",
+      "description": "it looked fine on my screen. once.",
+      "url": null
+    }
+  ],
+  "interests": [
+    "staring at ceilings",
+    "buying books i won't read",
+    "making playlists for imagined situations",
+    "collecting cold cups of tea",
+    "disappearing from group chats",
+    "the feeling of being in a crowded room and feeling like an alien"
+  ],
+  "books": [
+    "No Longer Human — Osamu Dazai",
+    "The Myth of Sisyphus — Albert Camus",
+    "A collection of poetry books I bought to feel something",
+    "The Book of Disquiet — Fernando Pessoa",
+    "How to Be Invisible"
+  ]
 };

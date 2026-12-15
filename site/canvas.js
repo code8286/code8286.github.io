@@ -1,4 +1,4 @@
-/* Reference artwork with a cached procedural fallback and looping canvas echoes. */
+/* Still artwork with a low-light, two-dimensional particle field. */
 (() => {
   'use strict';
 
@@ -9,10 +9,11 @@
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let scene, width = 0, height = 0, scale = 1, frame = 0, lastFrame = 0;
-  let twinkles = [];
+  let particles = [];
   let resizeTimer;
   const artwork = new Image();
-  const artworkURL = new URL('background.jpg', document.currentScript.src);
+  const artworkURL = new URL('background.webp', document.currentScript.src);
+  const fallbackArtworkURL = new URL('background.jpg', document.currentScript.src);
 
   function drawArtwork(context, w, h) {
     // Anchor the crop around the figure and the amber sweep.
@@ -20,31 +21,85 @@
     const artWidth = artwork.naturalWidth * zoom;
     const artHeight = artwork.naturalHeight * zoom;
     context.drawImage(artwork, (w - artWidth) * .5, (h - artHeight) * .68, artWidth, artHeight);
-    context.fillStyle = 'rgba(7,8,13,.24)';
-    context.fillRect(0, 0, w, h);
   }
 
-  function drawLoopEchoes(time) {
-    const cycle = time % 11000 / 11000;
-    const burst = cycle < .14
-      ? 1 - cycle / .14
-      : Math.max(0, 1 - Math.abs(cycle - .63) / .035) * .35;
-
-    if (!burst) return;
-    const step = Math.floor(time / 126);
-    const rng = random(1729 + step % 11);
-    ctx.save();
-    for (let index = 0; index < 6; index++) {
-      const y = height * (.12 + rng() * .76);
-      const band = Math.min(height - y, 2 + rng() * 15);
-      const offset = (rng() - .5) * 38 * burst;
-      for (let repeat = 2; repeat >= 1; repeat--) {
-        ctx.globalAlpha = .32 * burst / repeat;
-        ctx.drawImage(scene, 0, y * scale, scene.width, band * scale,
-          offset * repeat, y + repeat * 1.5, width, band);
+  function sampleStardust() {
+    // Read a thumbnail of the visible crop once, before applying the dark overlay.
+    const sample = document.createElement('canvas');
+    sample.width = 128;
+    sample.height = 128;
+    const sampleContext = sample.getContext('2d');
+    if (!sampleContext) return [];
+    sampleContext.drawImage(scene, 0, 0, sample.width, sample.height);
+    let pixels;
+    try {
+      pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
+    } catch {
+      return [];
+    }
+    const sources = [];
+    for (let y = 2; y < sample.height - 2; y += 2) {
+      for (let x = 2; x < sample.width - 2; x += 2) {
+        const offset = (y * sample.width + x) * 4;
+        const rgb = [pixels[offset], pixels[offset + 1], pixels[offset + 2]];
+        const light = (rgb[0] * .21 + rgb[1] * .72 + rgb[2] * .07) / 255;
+        if (light < .34) continue;
+        // Bright star flecks and illuminated ribbons emit more dust than dark areas.
+        sources.push({
+          x: x / sample.width * width,
+          y: y / sample.height * height,
+          light,
+          color: rgb.map(channel => Math.round(channel * .7 + 68)).join(',')
+        });
       }
     }
-    ctx.restore();
+    return sources;
+  }
+
+  function createParticles(sources) {
+    const rng = random(752004);
+    const count = Math.max(36, Math.min(144, Math.round(width * height / 11000)));
+    const reach = Math.min(86, Math.max(30, Math.min(width, height) * .10));
+    const streams = Array.from({ length: 12 }, (_, index) => {
+      const candidates = Array.from({ length: 4 }, () => sources[Math.floor(rng() * sources.length)]);
+      const origin = candidates.reduce((brightest, candidate) =>
+        candidate && (!brightest || candidate.light > brightest.light) ? candidate : brightest, null);
+      return {
+        x: origin?.x ?? rng() * width,
+        y: origin?.y ?? rng() * height,
+        color: origin?.color ?? '175,177,224',
+        direction: index % 2 ? 1 : -1,
+        angle: rng() * 2 * Math.PI,
+        period: 13 + rng() * 15
+      };
+    });
+    return Array.from({ length: count }, (_, index) => ({
+      stream: streams[index % streams.length],
+      phase: rng(),
+      spread: reach * (.45 + rng() * .65),
+      offset: (rng() - .5) * .8,
+      radius: .35 + rng() * 1.25,
+      alpha: .10 + rng() * .21
+    }));
+  }
+
+  function drawParticles(time) {
+    const seconds = motion.matches ? 0 : time / 1000;
+    for (const particle of particles) {
+      const { stream } = particle;
+      const phase = (particle.phase + seconds / stream.period) % 1;
+      // Each mote unfurls from a painted highlight, then fades out before restarting.
+      const angle = stream.angle + particle.offset + stream.direction * phase * 5.4;
+      const distance = 2 + phase * particle.spread;
+      const x = stream.x + Math.cos(angle) * distance;
+      const y = stream.y + Math.sin(angle) * distance * .68 - phase * 20;
+      const fade = Math.sin(phase * Math.PI) ** 2;
+      const shimmer = .86 + .14 * Math.sin(phase * Math.PI * 8);
+      ctx.fillStyle = `rgba(${stream.color},${particle.alpha * fade * shimmer})`;
+      ctx.beginPath();
+      ctx.arc(x, y, particle.radius, 0, 2 * Math.PI);
+      ctx.fill();
+    }
   }
 
   function random(seed) {
@@ -178,19 +233,10 @@
       return;
     }
     lastFrame = time;
-    const drift = motion.matches ? 0 : time * .000025;
-    const dx = Math.sin(drift) * 7;
-    const dy = Math.cos(drift * .77) * 5;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(scene, 0, 0);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.drawImage(scene, -12 + dx, -12 + dy, width + 24, height + 24);
-    if (!motion.matches) drawLoopEchoes(time);
-    for (const star of twinkles) {
-      const pulse = motion.matches ? .28 : .14 + .20 * (1 + Math.sin(time * star.speed + star.phase));
-      ctx.fillStyle = `rgba(233,236,255,${pulse})`;
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawParticles(time);
     if (!motion.matches) frame = requestAnimationFrame(render);
   }
 
@@ -208,13 +254,9 @@
     g.setTransform(scale, 0, 0, scale, 0, 0);
     if (artwork.naturalWidth) drawArtwork(g, width, height);
     else paint(g, width, height);
-    const rng = random(752004);
-    twinkles = Array.from({ length: 18 }, () => ({
-      x: rng() * width, y: rng() * height,
-      radius: .45 + rng() * 1.25,
-      speed: .00028 + rng() * .00049,
-      phase: rng() * Math.PI * 2
-    }));
+    particles = createParticles(sampleStardust());
+    g.fillStyle = 'rgba(7,8,13,.66)';
+    g.fillRect(0, 0, width, height);
     cancelAnimationFrame(frame);
     lastFrame = -Infinity;
     render();
@@ -233,6 +275,9 @@
     render();
   });
   artwork.addEventListener('load', resize, { once: true });
+  artwork.addEventListener('error', () => {
+    artwork.src = fallbackArtworkURL.href;
+  }, { once: true });
   artwork.src = artworkURL.href;
   resize();
 })();
