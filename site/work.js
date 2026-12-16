@@ -11,7 +11,7 @@
     const date = heading.querySelector('time, .entry-date');
     const datetime = date?.getAttribute('datetime') ?? '';
     const dateLabel = date?.textContent.trim() || 'Undated';
-    const timestamp = /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(datetime) ? Date.parse(datetime) : NaN;
+    const timestamp = /^\d{4}-\d{2}(?:$|-\d{2}(?:$|T))/.test(datetime) ? Date.parse(datetime) : NaN;
     date?.remove();
 
     const title = heading.textContent.trim();
