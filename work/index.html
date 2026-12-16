@@ -7,6 +7,7 @@
   <title>Work | codesite</title>
   <link rel="stylesheet" href="../site/style.css">
   <script defer src="../site/canvas.js"></script>
+  <script defer src="../site/work.js"></script>
 </head>
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -21,55 +22,37 @@
       <h1 class="page-title">Work</h1>
       <section id="work" class="panel">
         <div class="archive-grid">
-          <article class="sketch-card linked-card">
+          <article class="sketch-card linked-card" data-work-preview="projects-list">
             <h2 class="card-title"><a class="card-link" href="../projects/">Projects</a></h2>
             <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
               <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
               <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
               <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
             </svg>
-            <ul class="entry-list">
-              <li class="project">
-                <div class="archive-entry-heading">
-                  <a href="https://code8286.github.io/GravBox/" class="project-title">GravBox</a>
-                  <span class="entry-date">Undated</span>
-                </div>
-                <p class="muted">a little dashboard to play around with a gravity simulator i built.</p>
-              </li>
-              <li class="project">
-                <div class="archive-entry-heading">
-                  <a href="https://github.com/code8286/ascii-video-displayer" class="project-title">ASCII video displayer</a>
-                  <span class="entry-date">Undated</span>
-                </div>
-                <p class="muted">decompiles your video into ascii frames (using ffmpeg) and displays them in the terminal.</p>
-              </li>
-              <li class="project">
-                <div class="archive-entry-heading">
-                  <a href="https://github.com/code8286/GPU_NCA_proofer" class="project-title">GPU NCA proofer</a>
-                  <span class="entry-date">Undated</span>
-                </div>
-                <p class="muted">Experimenting with GATs on ncas to prove a point.</p>
-              </li>
-              <li class="project">
-                <div class="archive-entry-heading">
-                  <a href="https://github.com/code8286/tetris_octave" class="project-title">tetris</a>
-                  <span class="entry-date">Undated</span>
-                </div>
-                <p class="muted">I was bored and made tetris in octave, the matlab like programming langauge.</p>
-              </li>
-            </ul>
+            <ul class="entry-list" hidden></ul>
+            <p class="muted" role="status"></p>
           </article>
-          <a href="../research/" class="sketch-card archive-card" aria-labelledby="research-title">
-            <h2 class="card-title" id="research-title">Research</h2>
+          <article class="sketch-card linked-card" data-work-preview="research-list">
+            <h2 class="card-title"><a class="card-link" href="../research/">Research</a></h2>
             <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
               <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
               <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
               <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
             </svg>
-            <p class="muted">Research notes and ongoing investigations.</p>
-          </a>
+            <ul class="entry-list" hidden></ul>
+            <p class="muted" role="status"></p>
+          </article>
         </div>
       </section>
+      <template id="work-preview-entry">
+        <li>
+          <div class="archive-entry-heading">
+            <a class="project-title"></a>
+            <span class="entry-date"></span>
+          </div>
+          <p class="muted"></p>
+        </li>
+      </template>
     </main>
     <footer>
       <nav class="social-dock" aria-label="Social links">
