@@ -157,7 +157,8 @@ body{isolation:isolate}
   font-size: clamp(1.35rem, 3vw, 1.85rem);
   line-height: 1.25;
 }
-.page-title-centered { text-align: center; }
+.page-title,
+.post-title { text-align: center; }
 
 .post {
   max-width: 46rem;
@@ -249,17 +250,20 @@ body{isolation:isolate}
 }
 .archive-list > .project { margin: 0; }
 
-.archive-list h2 {
+.archive-list h2,
+.archive-entry-heading {
   display: flex;
   align-items: baseline;
   gap: 14px;
   margin: 0;
-  font-size: 1rem;
 }
-.archive-list h2 > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.archive-list h2 { font-size: 1rem; }
+:is(.archive-list h2, .archive-entry-heading) > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
-.archive-list time,
-.archive-list .entry-date,
+:is(.archive-list h2, .archive-entry-heading) > :is(time, .entry-date),
 .archive-list p,
 .archive-pagination span {
   color: var(--muted);
@@ -267,8 +271,10 @@ body{isolation:isolate}
   font-weight: normal;
 }
 
-.archive-list time,
-.archive-list .entry-date {
+:is(.archive-list h2, .archive-entry-heading) > :is(time, .entry-date) {
+  flex: none;
+  margin-inline-start: auto;
+  text-align: end;
   white-space: nowrap;
 }
 
