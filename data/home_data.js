@@ -108,5 +108,5 @@ window.HOME_DATA = {
     "Brothers Karamazov — Fyodor Dostoevsky",
     "The Book of Disquiet — Fernando Pessoa",
     "Persuasion — Jane Austen",
-  ],
+  ]
 };
