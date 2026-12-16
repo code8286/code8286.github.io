@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const d=window.HOME_DATA, $=s=>document.querySelector(s);
+const siteRoot = new URL('../', document.currentScript.src);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const safeURL=value=>{try{const u=new URL(value);return ['https:','http:','mailto:'].includes(u.protocol)?u.href:null;}catch{return null;}};
 function sketch(card){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 600 300');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('sketch-border');svg.innerHTML='<path d="M2 8 L596 4 L598 295 L5 298 Z"/><path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/><path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>';card.append(svg);}
@@ -13,7 +14,7 @@ function projects(card, entries, expanded) {
     const url = safeURL(project.url);
     if (expanded) item.id = project.id;
     const title = el(expanded && !url ? 'span' : 'a', 'project-title', project.title);
-    if (title.tagName === 'A') title.href = url || '../projects/#' + encodeURIComponent(project.id);
+    if (title.tagName === 'A') title.href = url || new URL('projects/#' + encodeURIComponent(project.id), siteRoot);
     item.append(title, el('p', 'muted', project.description));
     if (expanded) {
       item.append(el('p', 'repo-path', project.path), el('span', 'pill', project.status));
@@ -53,7 +54,7 @@ if (page === 'home') {
   const bio=$('#about-card');bio.append(el('h2','card-title',d.aboutMe.title));const copy=el('div','bio-copy');d.aboutMe.paragraphs.forEach(t=>copy.append(el('p','',t)));bio.append(copy,list(d.aboutMe.metadata));bio.lastChild.classList.add('metadata');sketch(bio);
   for (const key of ['projects', 'writing', 'interests', 'books']) {
     const preview = card(key);
-    linkCard(preview, '../' + (key === 'writing' ? 'writeups' : key) + '/');
+    linkCard(preview, new URL((key === 'writing' ? 'writeups' : key) + '/', siteRoot));
     if (key === 'projects') projects(preview, d.projects, false);
     else if (key !== 'writing') preview.append(list(d[key]));
     $('#home-grid').append(preview);

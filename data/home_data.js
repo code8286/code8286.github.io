@@ -26,7 +26,7 @@ window.HOME_DATA = {
       "wips like me"
     ],
     "writing": [
-      "PERSONAL WRITEUPS / BLOG",
+      "PERSONAL WRITEUPS / BLOGS",
       "basically screaming into a text file"
     ],
     "interests": [
@@ -70,43 +70,43 @@ window.HOME_DATA = {
   "footer": "i exist. in thousands of agonies, i exist.",
   "projects": [
     {
-      "id": "void-tracker-js",
-      "title": "void-tracker.js",
-      "description": "a little dashboard for all the nothing happening.",
-      "url": null
+      "id": "GravBox",
+      "title": "GravBox",
+      "description": "a little dashboard to play around with a gravity simulator i built.",
+      "url": "https://code8286.github.io/GravBox/"
     },
     {
-      "id": "anxiety-simulator-html",
-      "title": "anxiety-simulator.html",
-      "description": "like real life, but with a refresh button.",
-      "url": null
+      "id": "ASCII video displayer",
+      "title": "ASCII video displayer",
+      "description": "decompiles your video into ascii frames (using ffmpeg) and displays them in the terminal.",
+      "url": "https://github.com/code8286/ascii-video-displayer"
     },
     {
-      "id": "failed-ideas",
-      "title": "failed-ideas/",
-      "description": "an archive of very promising first afternoons.",
-      "url": null
+      "id": "GPU NCA proofer",
+      "title": "GPU NCA proofer",
+      "description": "Experimenting with GATs on ncas to prove a point.",
+      "url": "https://github.com/code8286/GPU_NCA_proofer"
     },
     {
-      "id": "css-disaster-zone",
-      "title": "css-disaster-zone/",
-      "description": "it looked fine on my screen. once.",
-      "url": null
+      "id": "tetris",
+      "title": "tetris",
+      "description": "I was bored and made tetris in octave, the matlab like programming langauge.",
+      "url": "https://github.com/code8286/tetris_octave"
     }
   ],
   "interests": [
-    "staring at ceilings",
-    "buying books i won't read",
-    "making playlists for imagined situations",
-    "collecting cold cups of tea",
-    "disappearing from group chats",
-    "the feeling of being in a crowded room and feeling like an alien"
+    "reading, got lost long while back but slowly finding my way back",
+    "this <a href=\"https://github.com/egoist/gojo\" target=\"_blank\" rel=\"noopener noreferrer\">programming language</a> is interesting",
+    "Currently learning about pragmatic ambuiguity in NLP",
+    "cooking",
+    "Attention is all you need",
+    "I really like this small <a href=\"https://youtu.be/aUG--f5qZjo?si=5-0iqRtAwgiB5SzU\" target=\"_blank\" rel=\"noopener noreferrer\">video</a>",
   ],
-  "books": [
+  "books i like": [
     "No Longer Human — Osamu Dazai",
-    "The Myth of Sisyphus — Albert Camus",
-    "A collection of poetry books I bought to feel something",
+    "Letters to Milena — Franz Kafka",
+    "Brothers Karamazov — Fyodor Dostoevsky",
     "The Book of Disquiet — Fernando Pessoa",
-    "How to Be Invisible"
-  ]
+    "Persuasion — Jane Austen",
+  ],
 };
