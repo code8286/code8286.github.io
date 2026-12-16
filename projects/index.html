@@ -7,6 +7,7 @@
   <title>Projects | codesite</title>
   <link rel="stylesheet" href="../site/style.css">
   <script defer src="../site/canvas.js"></script>
+  <script defer src="../site/writeups.js"></script>
 </head>
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -20,40 +21,61 @@
     <main>
       <p><a href="../work/">← Back to work</a></p>
       <section id="projects" class="panel">
-        <article class="sketch-card projects-card">
-          <h1 class="page-title">PROJECTS</h1>
+        <article class="sketch-card projects-card" data-archive aria-labelledby="projects-title">
+          <h1 class="page-title" id="projects-title" tabindex="-1">PROJECTS</h1>
           <p class="card-subtitle">(wips like me)</p>
           <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
             <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
             <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
             <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
           </svg>
-          <ul class="entry-list">
+          <ul class="archive-list" id="projects-list" role="list">
+            <li class="project">
+              <h2><a class="project-title" href="https://code8286.github.io/GravBox/">GravBox</a> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">a little dashboard to play around with a gravity simulator i built.</p>
+            </li>
+            <li class="project">
+              <h2><a class="project-title" href="https://github.com/code8286/ascii-video-displayer">ASCII video displayer</a> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">decompiles your video into ascii frames (using ffmpeg) and displays them in the terminal.</p>
+            </li>
+            <li class="project">
+              <h2><a class="project-title" href="https://github.com/code8286/GPU_NCA_proofer">GPU NCA proofer</a> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">Experimenting with GATs on ncas to prove a point.</p>
+            </li>
+            <li class="project">
+              <h2><a class="project-title" href="https://github.com/code8286/tetris_octave">tetris</a> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">I was bored and made tetris in octave, the matlab like programming langauge.</p>
+            </li>
             <li class="project" id="void-tracker-js">
-              <span class="project-title">void-tracker.js</span>
-              <p class="muted">a little dashboard for all the nothing happening.</p>
+              <h2><span class="project-title">void-tracker.js</span> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">a little dashboard for all the nothing happening.</p>
               <p class="repo-path">experiments/void-tracker.js</p>
               <span class="pill">3am-alert</span><span class="pill">JavaScript</span><span class="pill">Canvas</span>
             </li>
             <li class="project" id="anxiety-simulator-html">
-              <span class="project-title">anxiety-simulator.html</span>
-              <p class="muted">like real life, but with a refresh button.</p>
+              <h2><span class="project-title">anxiety-simulator.html</span> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">like real life, but with a refresh button.</p>
               <p class="repo-path">experiments/anxiety-simulator.html</p>
               <span class="pill">commit #1</span><span class="pill">HTML</span><span class="pill">CSS</span>
             </li>
             <li class="project" id="failed-ideas">
-              <span class="project-title">failed-ideas/</span>
-              <p class="muted">an archive of very promising first afternoons.</p>
+              <h2><span class="project-title">failed-ideas/</span> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">an archive of very promising first afternoons.</p>
               <p class="repo-path">archive/failed-ideas/</p>
               <span class="pill">abandoned</span><span class="pill">Markdown</span><span class="pill">optimism</span>
             </li>
             <li class="project" id="css-disaster-zone">
-              <span class="project-title">css-disaster-zone/</span>
-              <p class="muted">it looked fine on my screen. once.</p>
+              <h2><span class="project-title">css-disaster-zone/</span> <span class="entry-date">Undated</span></h2>
+              <p class="entry-summary">it looked fine on my screen. once.</p>
               <p class="repo-path">experiments/css-disaster-zone/</p>
               <span class="pill">in progress</span><span class="pill">CSS</span><span class="pill">trial &amp; error</span>
             </li>
           </ul>
+          <nav class="archive-pagination" aria-label="Project pages">
+            <button class="tab" type="button" data-page-previous aria-controls="projects-list" disabled>← Previous</button>
+            <span data-page-status role="status">Page 1 of 1</span>
+            <button class="tab" type="button" data-page-next aria-controls="projects-list" disabled>Next →</button>
+          </nav>
         </article>
       </section>
     </main>

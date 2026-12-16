@@ -7,6 +7,7 @@
   <title>Research | codesite</title>
   <link rel="stylesheet" href="../site/style.css">
   <script defer src="../site/canvas.js"></script>
+  <script defer src="../site/writeups.js"></script>
 </head>
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -20,14 +21,20 @@
     <main>
       <p><a href="../work/">← Back to work</a></p>
       <section id="research" class="panel">
-        <article class="sketch-card">
-          <h1 class="page-title">Research</h1>
+        <article class="sketch-card" data-archive aria-labelledby="research-title">
+          <h1 class="page-title" id="research-title" tabindex="-1">Research</h1>
           <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
             <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
             <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
             <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
           </svg>
-          <p class="muted">No entries yet.</p>
+          <ul class="archive-list" id="research-list" role="list"></ul>
+          <p class="archive-empty muted">No entries yet.</p>
+          <nav class="archive-pagination" aria-label="Research pages">
+            <button class="tab" type="button" data-page-previous aria-controls="research-list" disabled>← Previous</button>
+            <span data-page-status role="status">Page 1 of 1</span>
+            <button class="tab" type="button" data-page-next aria-controls="research-list" disabled>Next →</button>
+          </nav>
         </article>
       </section>
     </main>
