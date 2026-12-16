@@ -7,6 +7,7 @@
   <title>Writeups | codesite</title>
   <link rel="stylesheet" href="../site/style.css">
   <script defer src="../site/canvas.js"></script>
+  <script defer src="../site/writeups.js"></script>
 </head>
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -24,33 +25,40 @@
       <a class="tab" href="../writeups/" aria-current="page">[ WRITEUPS ]</a>
     </nav>
     <main>
-      <section id="writeups" class="panel">
-        <div class="archive-grid">
-          <article class="sketch-card linked-card">
-            <h2 class="card-title"><a href="../articles/" class="card-link">Articles</a></h2>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
-            <p class="muted">Long-form writeups and essays.</p>
-          </article>
-          <article class="sketch-card linked-card">
-            <h2 class="card-title"><a href="../blogs/" class="card-link">Personal blog</a></h2>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
-            <ul class="entry-list">
-              <li>On being a ghost in my own apartment</li>
-              <li>I was supposed to be someone</li>
-              <li>Why does everyone else have the manual?</li>
-              <li>Giving up is underrated (a celebration)</li>
-              <li>My code works, why don't I?</li>
-            </ul>
-          </article>
-        </div>
+      <section id="writeups" class="sketch-card writing-card" aria-labelledby="writeups-title">
+        <h2 class="card-title" id="writeups-title" tabindex="-1">Writeups</h2>
+        <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
+          <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
+          <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
+        </svg>
+        <ul id="writeup-list" class="writeup-list" role="list">
+          <li>
+            <h3><a href="../blogs/#on-being-a-ghost-in-my-own-apartment">On being a ghost in my own apartment</a> <time datetime="12-14">Dec 14</time></h3>
+            <p>A sunlit chair is proof enough.</p>
+          </li>
+          <li>
+            <h3><a href="../blogs/#i-was-supposed-to-be-someone">I was supposed to be someone</a> <time datetime="11-28">Nov 28</time></h3>
+            <p>A teenage plan makes room for change.</p>
+          </li>
+          <li>
+            <h3><a href="../blogs/#why-does-everyone-else-have-the-manual">Why does everyone else have the manual?</a> <time datetime="10-19">Oct 19</time></h3>
+            <p>An awkward party exposes rehearsals.</p>
+          </li>
+          <li>
+            <h3><a href="../blogs/#giving-up-is-underrated-a-celebration">Giving up is underrated (a celebration)</a> <time datetime="09-02">Sep 02</time></h3>
+            <p>Retiring a side project brings relief.</p>
+          </li>
+          <li>
+            <h3><a href="../blogs/#my-code-works-why-dont-i">My code works, why don't I?</a> <time datetime="08-14">Aug 14</time></h3>
+            <p>Passing tests can't replace a break.</p>
+          </li>
+        </ul>
+        <nav class="writeup-pagination" aria-label="Writeup pages">
+          <button class="tab" type="button" id="writeup-previous" aria-controls="writeup-list" disabled>← Previous</button>
+          <span id="writeup-page" role="status">Page 1 of 1</span>
+          <button class="tab" type="button" id="writeup-next" aria-controls="writeup-list" disabled>Next →</button>
+        </nav>
       </section>
     </main>
     <footer>

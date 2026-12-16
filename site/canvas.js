@@ -40,15 +40,17 @@
     for (let y = 2; y < sample.height - 2; y += 2) {
       for (let x = 2; x < sample.width - 2; x += 2) {
         const offset = (y * sample.width + x) * 4;
-        const rgb = [pixels[offset], pixels[offset + 1], pixels[offset + 2]];
-        const light = (rgb[0] * .21 + rgb[1] * .72 + rgb[2] * .07) / 255;
+        const red = pixels[offset];
+        const green = pixels[offset + 1];
+        const blue = pixels[offset + 2];
+        const light = (red * .21 + green * .72 + blue * .07) / 255;
         if (light < .34) continue;
         // Bright star flecks and illuminated ribbons emit more dust than dark areas.
         sources.push({
           x: x / sample.width * width,
           y: y / sample.height * height,
           light,
-          color: `rgb(${rgb.map(channel => Math.round(channel * .7 + 68)).join(',')})`
+          color: `rgb(${Math.round(red * .7 + 68)},${Math.round(green * .7 + 68)},${Math.round(blue * .7 + 68)})`
         });
       }
     }
