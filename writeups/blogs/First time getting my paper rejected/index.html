@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07080d">
+  <title>First time getting my paper rejected | codesite</title>
+  <meta name="description" content="A first paper rejection, reviewer feedback, and next steps for an N-body simulator.">
+  <link rel="stylesheet" href="../../../site/style.css">
+  <style>.post-body img { display: block; max-width: 100%; height: auto; }</style>
+  <script defer src="../../../site/canvas.js"></script>
+</head>
+<body>
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <nav class="tabs" aria-label="Main navigation">
+      <a class="tab" href="../../../">HOME</a>
+      <a class="tab" href="../../../work/">WORK</a>
+      <a class="tab" href="../../../escapes/">ESCAPES</a>
+      <a class="tab" href="../../">WRITEUPS</a>
+    </nav>
+    <main>
+      <article class="post">
+        <p class="post-back"><a href="../../">← Back to writeups</a></p>
+        <header class="post-header">
+          <h1 class="post-title">First time getting my paper rejected</h1>
+          <time datetime="2026-12-18">Dec 18, 2026</time>
+        </header>
+        <div class="post-body">
+          <p>Yielding to empirical standards is not characteristic of my practices, but I would go down that trench for the sole sake of improving myself.</p>
+          <p>At least that's what I told myself just before getting hit with a blunt review of my own work, formally and technically. It is for thus reason I write here, to discuss and shape a way of dealing with this setback.</p>
+          <h3 id="to-give-some-context">To give some context:</h3>
+          <ul>
+          <li>I like researching complex systems, so i picked up building a framework for scalable N-body simulations as a small over-the-summer side project.</li>
+          <li>Curiosity tends to ending up in very deep ditches, and i got absorbed in the methodologies and the mathematics behind the phenomenon/problem and understanding how those work.</li>
+          <li>Built an accurate exact-sum solver model for simulation (innocent as i was) and was pretty happy with the energy distribution over the system and minimal drift/loss.</li>
+          <li>-queue &quot;Why is it slow for more bodies?&quot;</li>
+          <li>Maybe we go for softened gravity and collisionless systems? (BIG MISTAKE)</li>
+          <li>learn about integrators, try and implement velocity verlet, RK45, and compare accuracy against cost per compute unit just for fun.</li>
+          <li>-queue entry of Barnes-Hut &quot;oct-tree&quot; algorithm.</li>
+          <li>Learn more about trees, optimisation algorithms and build my own BH approximator keeping the previous adaptive leapfrog integrator.</li>
+          <li>&quot;This is insane, i can run up to 100k bodies easy.&quot; (incoming brick wall btw.)</li>
+          <li>Cannot push it further (did not do proper research apparently) and am stuck on 100k bodies in fixed presets.</li>
+          <li>Show my faculty the project just because, she suggests pursuing further as research work.</li>
+          <li>Start pouring attendance hours behind work, find out about Particle-mesh approximation, Fast multipole methods.</li>
+          <li>&quot;I like my octree tho :c , it's okay we'll figure out a way to retain the architecture while constantly changing how we fundamentally deal with the interactions themselves.&quot; (cooked? cooked.)</li>
+          <li>-queue More weeks of brute-forcing integrators and ignoring energy drift in 500k body systems, refactoring the energy back in by utilising a &quot;sink&quot; to store and add that in the next step, total number of required steps is always (n+1) and not (n).</li>
+          <li>Draft a paper for the remaining time left (before finals) for submission to journals (unnecessary confidence btw).</li>
+          <li>send the finished draft over to a reputed journal in the field for tally.</li>
+          </ul>
+          <p>Attached picture of how the oct-tree decides the interactions between particles should be: (so pretty)
+          <a href="barnes-hut-octree.png"><img src="barnes-hut-octree.png" alt="Barnes–Hut octree leaves and accepted interactions at two opening angles." width="1793" height="649" loading="lazy"></a></p>
+          <p>Alright, now since that's wrapped, Let's talk about some of the comments and try <strong>addressing them</strong> one by one:</p>
+          <ol>
+          <li><p>&quot;The so-called introduction does not introduce the subject nor motivate the research&quot;
+          &quot;Another serious problem is that the jargon/language used is presumably close to engineering and contains many terms that are alien to those interested in N-body methodology&quot;
+          &quot;I find these hard/impossible to follow, as they use lots of alien (to the N-body literature) jargon and undefined terms.&quot;</p>
+          <p>Time to go read a dictionary??? Seriously, I need to improve my technical articulation skills and vocabulary. Many such terms were left undefined, not addressed or defined properly throughout the entire paper. <code>'frozen bracket', 'uniform force criterion', 'matched physical-energy refinement', 'Morton-ordered', 'owner', 'lineage', 'application adapter', 'field identity', 'geometry event', 'publication', 'cancellation', 'stale state', 'controller state', 'guard region', 'ownership contract', 'adaptive trials</code> are some examples to deal with. I found this <a href="https://communicate.gse.harvard.edu/sites/g/files/omnuum10511/files/commlab/files/_structure_of_a_paper.pdf">document</a> by Harvard Graduate School of Education, deals really well without overwhelming you with information.</p>
+          </li>
+          <li><p>&quot;Softened gravity makes sense only for Nbody models of collisionless systems, when the ensemble of simulations particles represents the distributions function (phase-space density) of the system being modeled in a Monte-Carlo sense, while individual particles have no physical interpretation&quot;</p>
+          <p>This brought about the moment of realization &quot;I'm cooked&quot;. The original assumption I started with in order to reduce complications and deal with the tree &quot;leaves&quot; or cells easier has been one of the underlying problems with my problem statement. I have been unknowingly dealing with an infinitely growing energy leak pattern in my system while seemingly trying to combat the adverse effects and avoid the &quot;exploding-galaxies bug&quot; by the introduction of the energy sink.</p>
+          </li>
+          <li><p>&quot;The original opening criterion of BH is flawed and allowed non-convergent multipole expansion.&quot;
+          &quot;The discussion of TreePM misses one major motivation for using a grid on large scales: that it naturally implements periodic boundary conditions, which are standard in cosmological simulations.&quot;
+          &quot;It is common knowledge in the N-body community that positions and positional difference should be computed in 64-bit precision, but forces can be computed and accumulated in 32 bits.&quot;</p>
+          <p>Acknowledging the methodological flaws has been the agenda of this writeup itself, and the amount of more research to be done on the topic has been painfully obvious when I first went ahead with cross-checking my draft itself. This was back in October, since then I have played around and experimented with Tree particle mesh simulations, Fast multipole methods in particle meshes and adaptive mesh refinement. I will soon make another post on this writing about these new methods and my own two cents on it.</p>
+          </li>
+          <li><p>&quot;It is not stated what is reported in Table 5. I presume some sort of energy error?&quot;</p>
+          <p><del>Great catch!</del> If you mean this table below:
+          <a href="Pasted%20image%2020261218004454.png"><img src="Pasted%20image%2020261218004454.png" alt="Table 5 showing TreePM peak, direct peak, and their ratio for three time steps." width="741" height="155" loading="lazy"></a></p>
+          <p>Well i have explicitly mentioned this in the Implications and Limitations section that this is not the energy loss timestep error. Ad. ref.: &quot;The measured TreePM cost suggests a work-reduction problem before a language-rewrite problem. Tens of billions of active short-range pairs remain even with relaxed acceptance. A new accepted-interaction representation, higher moments, or a different near-field design may help, but this paper does not measure that benefit.&quot;</p>
+          </li>
+          </ol>
+          <p>I will address and point out some of the brilliant points the reviewer has made and leave them here as markups for review when i next work on the agenda. Some of them which include:</p>
+          <ol>
+          <li><p><a href="Pasted%20image%2020261218005050.png"><img src="Pasted%20image%2020261218005050.png" alt="Reviewer feedback on global time steps, endpoint symmetry, IAS15, and hierarchical block steps." width="752" height="276" loading="lazy"></a></p>
+          </li>
+          <li><p><a href="Pasted%20image%2020261218005214.png"><img src="Pasted%20image%2020261218005214.png" alt="Reviewer feedback on the FFT cost of zero padding and James's algorithm as an alternative." width="838" height="72" loading="lazy"></a></p>
+          </li>
+          <li><p><a href="Pasted%20image%2020261218005341.png"><img src="Pasted%20image%2020261218005341.png" alt="Reviewer feedback on choosing the time step and on energy errors from Barnes–Hut force approximations." width="916" height="216" loading="lazy"></a></p>
+          </li>
+          </ol>
+          <h3 id="next-steps">Next steps:</h3>
+          <p>Aside from working on my drafting skills and getting my technical vocabulary up to standard, I will be focusing on hybrid methods of code computation and timestep integration, keeping in mind and subsequently dealing with the adaptive timestep collapse and the energy drift-cum-loss situation.
+          <strong>COLLISON AND COLLISIONLESS</strong> systems will both be tackled and dealt with from now on. Softened gravity baseline is to be removed completely other than when dealing with purely collisionless systems. <em>Kustaanheimo–Stiefel (KS) transformations, chain regularization, and Bulirsch–Stoer or Hermite schemes</em> handle tight binaries and multi-body encounters without softening artifacts, so will look into these one by one.
+          Hardware acceleration using GPU optimisation techniques (tiling with shared memory kernels) and employing SIMT for increasing parallel workload efficiency remains the very next objective, at least for the near future. Whether it works out or not, i will be redesigning the trees to be cache friendly for faster offloading. I want to cut pointer chasing and improve load balance across the distribution, maybe work with Array backed/Linearized Trees??</p>
+          <p>Are GPUs the solution to everything in life?</p>
+        </div>
+        <!-- Footnotes -->
+        <p><a href="../../">← Back to writeups</a></p>
+      </article>
+    </main>
+    <footer>
+      <nav class="social-dock" aria-label="Social links">
+        <a class="social-link" href="https://github.com/code8286" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.3-2-1-2 4-.5 7-2 7-6 0-2-.5-3-1.5-4 .4-1 .4-2-.2-3-2 0-3 1-4 1-2-.5-4-.5-6 0-1 0-2-1-4-1-.6 1-.6 2-.2 3C4 7 3.5 8 3.5 10c0 4 3 5.5 7 6-.7.5-1 1-1 2v4"/></svg>
+        </a>
+        <a class="social-link" href="https://x.com/code8286" aria-label="X / Twitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 18M20 3L4 21M4 3h4l12 18h-4"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/soumo_8286/" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4M16 12a4 4 0 11-8 0 4 4 0 018 0M17 7h.01"/></svg>
+        </a>
+        <a class="social-link" href="mailto:soumyajit.deb2026@vitstudent.ac.in" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg>
+        </a>
+      </nav>
+      <p class="footer-note">i exist. in thousands of agonies, i exist.</p>
+    </footer>
+  </div>
+</body>
+</html>

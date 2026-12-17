@@ -1,7 +1,7 @@
 Yielding to empirical standards is not characteristic of my practices, but I would go down that trench for the sole sake of improving myself.
 
 At least that's what I told myself just before getting hit with a blunt review of my own work, formally and technically. It is for thus reason I write here, to discuss and shape a way of dealing with this setback.
-To give some context:
+### To give some context:
 - I like researching complex systems, so i picked up building a framework for scalable N-body simulations as a small over-the-summer side project.
 - Curiosity tends to ending up in very deep ditches, and i got absorbed in the methodologies and the mathematics behind the phenomenon/problem and understanding how those work.
 - Built an accurate exact-sum solver model for simulation (innocent as i was) and was pretty happy with the energy distribution over the system and minimal drift/loss.
@@ -22,7 +22,7 @@ To give some context:
 Attached picture of how the oct-tree decides the interactions between particles should be: (so pretty)
 ![[barnes-hut-octree.png]]
 
-Alright, now since that's wrapped, Let's talk about some of the comments and try addressing them one by one:
+Alright, now since that's wrapped, Let's talk about some of the comments and try **addressing them** one by one:
 
 1. "The so-called introduction does not introduce the subject nor motivate the research"
    "Another serious problem is that the jargon/language used is presumably close to engineering and contains many terms that are alien to those interested in N-body methodology"
@@ -34,8 +34,30 @@ Alright, now since that's wrapped, Let's talk about some of the comments and try
    
    This brought about the moment of realization "I'm cooked". The original assumption I started with in order to reduce complications and deal with the tree "leaves" or cells easier has been one of the underlying problems with my problem statement. I have been unknowingly dealing with an infinitely growing energy leak pattern in my system while seemingly trying to combat the adverse effects and avoid the "exploding-galaxies bug" by the introduction of the energy sink.
    
-1. "The original opening criterion of BH is flawed and allowed non-convergent multipole expansion."
+3. "The original opening criterion of BH is flawed and allowed non-convergent multipole expansion."
    "The discussion of TreePM misses one major motivation for using a grid on large scales: that it naturally implements periodic boundary conditions, which are standard in cosmological simulations."
    "It is common knowledge in the N-body community that positions and positional difference should be computed in 64-bit precision, but forces can be computed and accumulated in 32 bits."
    
-   Acknowledging the methodological flaws has been the agenda of this writeup itself, and the amount of more research to be done on the topic has been painfully obvious when I first went ahead with cross-checking my draft itself. This was back in October, since then I have played around and experimented with Tree particle mesh simulations, Fast multipole methods in particle meshes and adaptive mesh refinement
+   Acknowledging the methodological flaws has been the agenda of this writeup itself, and the amount of more research to be done on the topic has been painfully obvious when I first went ahead with cross-checking my draft itself. This was back in October, since then I have played around and experimented with Tree particle mesh simulations, Fast multipole methods in particle meshes and adaptive mesh refinement. I will soon make another post on this writing about these new methods and my own two cents on it.
+   
+4. "It is not stated what is reported in Table 5. I presume some sort of energy error?"
+   
+   ~~Great catch!~~ If you mean this table below:
+   ![[Pasted image 20261218004454.png]]
+   
+   Well i have explicitly mentioned this in the Implications and Limitations section that this is not the energy loss timestep error. Ad. ref.: "The measured TreePM cost suggests a work-reduction problem before a language-rewrite problem. Tens of billions of active short-range pairs remain even with relaxed acceptance. A new accepted-interaction representation, higher moments, or a different near-field design may help, but this paper does not measure that benefit."
+
+I will address and point out some of the brilliant points the reviewer has made and leave them here as markups for review when i next work on the agenda. Some of them which include:
+
+1. ![[Pasted image 20261218005050.png]]
+   
+2. ![[Pasted image 20261218005214.png]]
+   
+3. ![[Pasted image 20261218005341.png]]
+
+### Next steps:
+Aside from working on my drafting skills and getting my technical vocabulary up to standard, I will be focusing on hybrid methods of code computation and timestep integration, keeping in mind and subsequently dealing with the adaptive timestep collapse and the energy drift-cum-loss situation.
+**COLLISON AND COLLISIONLESS** systems will both be tackled and dealt with from now on. Softened gravity baseline is to be removed completely other than when dealing with purely collisionless systems. *Kustaanheimo–Stiefel (KS) transformations, chain regularization, and Bulirsch–Stoer or Hermite schemes* handle tight binaries and multi-body encounters without softening artifacts, so will look into these one by one.
+Hardware acceleration using GPU optimisation techniques (tiling with shared memory kernels) and employing SIMT for increasing parallel workload efficiency remains the very next objective, at least for the near future. Whether it works out or not, i will be redesigning the trees to be cache friendly for faster offloading. I want to cut pointer chasing and improve load balance across the distribution, maybe work with Array backed/Linearized Trees??
+
+Are GPUs the solution to everything in life? 
