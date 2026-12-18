@@ -8,10 +8,8 @@
   <link rel="stylesheet" href="site/style.css">
   <link rel="preload" href="site/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="site/fonts/bitcount-grid-double-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script defer src="site/canvas.js"></script>
 </head>
 <body>
-  <canvas id="cosmos" aria-hidden="true"></canvas>
   <div class="site-shell">
     <nav class="tabs" aria-label="Main navigation">
       <a class="tab" href="./" aria-current="page">HOME</a>
@@ -38,7 +36,7 @@
           <summary id="about-toggle" class="about-toggle">
             ABOUT ME <span class="about-expanded" aria-hidden="true">[ - ]</span><span class="about-collapsed" aria-hidden="true">[ + ]</span>
           </summary>
-          <article id="about-card" class="sketch-card">
+          <article id="about-card" class="content-card">
             <h2 class="card-title">a small signal in a very large silence.</h2>
             <div class="bio-copy">
               <p>I'm just your typical 19yr old fresher trying to figure out this constant feeling of outliness. On the days that im not, I spend my life lurking around the internet, and occasionally writing about the things I find there.</p>
@@ -50,22 +48,12 @@
               <li>LOCATION / Kolkata, India</li>
               <li>CURRENTLY LISTENING TO / Fortnight - Taylor Swift</li>
             </ul>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
           </article>
         </details>
         <div id="home-grid" class="card-grid">
-          <article class="sketch-card projects-card linked-card">
+          <article class="content-card projects-card linked-card">
             <h2 class="card-title"><a href="work/projects/" class="card-link">PROJECTS</a></h2>
             <p class="card-subtitle">(wips like me)</p>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
             <ul class="entry-list">
               <li class="project">
                 <a href="https://code8286.github.io/GravBox/" class="project-title">GravBox</a>
@@ -85,23 +73,13 @@
               </li>
             </ul>
           </article>
-          <article class="sketch-card writing-card linked-card">
+          <article class="content-card writing-card linked-card">
             <h2 class="card-title"><a href="writeups/" class="card-link">PERSONAL WRITEUPS / BLOGS</a></h2>
             <p class="card-subtitle">(basically screaming into a text file)</p>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
           </article>
-          <article class="sketch-card interests-card linked-card">
+          <article class="content-card interests-card linked-card">
             <h2 class="card-title"><a href="escapes/interests/" class="card-link">INTERESTS</a></h2>
             <p class="card-subtitle">(things I do to avoid being myself)</p>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
             <ul class="entry-list">
               <li>reading, got lost long while back but slowly finding my way back</li>
               <li>this <a href="https://github.com/egoist/gojo" target="_blank" rel="noopener noreferrer">programming language</a> is interesting</li>
@@ -111,14 +89,9 @@
               <li>I really like this small <a href="https://youtu.be/aUG--f5qZjo?si=5-0iqRtAwgiB5SzU" target="_blank" rel="noopener noreferrer">video</a></li>
             </ul>
           </article>
-          <article class="sketch-card books-card linked-card">
+          <article class="content-card books-card linked-card">
             <h2 class="card-title"><a href="escapes/books/" class="card-link">BOOKS</a></h2>
             <p class="card-subtitle">(manuals on how to exist)</p>
-            <svg class="sketch-border" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M2 8 L596 4 L598 295 L5 298 Z"/>
-              <path class="secondary" d="M8 2 L591 9 L594 299 M1 289 L9 5"/>
-              <path class="ticks" d="M0 17 H20 M17 0 V20 M580 0 V20 M580 17 H600 M0 282 H20 M17 280 V300 M580 280 V300 M580 282 H600"/>
-            </svg>
             <ul class="entry-list">
               <li>No Longer Human — Osamu Dazai</li>
               <li>Letters to Milena — Franz Kafka</li>
