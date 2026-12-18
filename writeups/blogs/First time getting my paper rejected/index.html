@@ -17,8 +17,16 @@
       <a class="tab" href="../../../escapes/">ESCAPES</a>
       <a class="tab" href="../../">WRITEUPS</a>
     </nav>
-    <main>
-      <article class="post">
+    <main class="post-layout">
+      <nav class="post-index" aria-label="In this post">
+        <ul role="list">
+          <li><a href="#intro-and-context"><span>Intro and context</span></a></li>
+          <li><a href="#addressing-the-comments"><span>Addressing the comments</span></a></li>
+          <li><a href="#good-points-by-reviewer"><span>Good points by reviewer</span></a></li>
+          <li><a href="#next-steps"><span>Future steps</span></a></li>
+        </ul>
+      </nav>
+      <article class="post" id="intro-and-context" tabindex="-1">
         <p class="post-back"><a href="../../">← Back to writeups</a></p>
         <header class="post-header">
           <h1 class="post-title">First time getting my paper rejected</h1>
@@ -48,7 +56,7 @@
           </ul>
           <p>Attached picture of how the oct-tree decides the interactions between particles should be: (so pretty)
           <a href="barnes-hut-octree.png"><img src="barnes-hut-octree.png" alt="Barnes–Hut octree leaves and accepted interactions at two opening angles." width="1793" height="649" loading="lazy"></a></p>
-          <p>Alright, now since that's wrapped, Let's talk about some of the comments and try <strong>addressing them</strong> one by one:</p>
+          <p id="addressing-the-comments" tabindex="-1">Alright, now since that's wrapped, Let's talk about some of the comments and try <strong>addressing them</strong> one by one:</p>
           <ol>
           <li><p>&quot;The so-called introduction does not introduce the subject nor motivate the research&quot;
           &quot;Another serious problem is that the jargon/language used is presumably close to engineering and contains many terms that are alien to those interested in N-body methodology&quot;
@@ -69,7 +77,7 @@
           <p>Well i have explicitly mentioned this in the Implications and Limitations section that this is not the energy loss timestep error. Ad. ref.: &quot;The measured TreePM cost suggests a work-reduction problem before a language-rewrite problem. Tens of billions of active short-range pairs remain even with relaxed acceptance. A new accepted-interaction representation, higher moments, or a different near-field design may help, but this paper does not measure that benefit.&quot;</p>
           </li>
           </ol>
-          <p>I will address and point out some of the brilliant points the reviewer has made and leave them here as markups for review when i next work on the agenda. Some of them which include:</p>
+          <p id="good-points-by-reviewer" tabindex="-1">I will address and point out some of the brilliant points the reviewer has made and leave them here as markups for review when i next work on the agenda. Some of them which include:</p>
           <ol>
           <li><p><a href="Pasted%20image%2020261218005050.png"><img src="Pasted%20image%2020261218005050.png" alt="Reviewer feedback on global time steps, endpoint symmetry, IAS15, and hierarchical block steps." width="752" height="276" loading="lazy"></a></p>
           </li><p></p>
@@ -78,7 +86,7 @@
           <li><p><a href="Pasted%20image%2020261218005341.png"><img src="Pasted%20image%2020261218005341.png" alt="Reviewer feedback on choosing the time step and on energy errors from Barnes–Hut force approximations." width="916" height="216" loading="lazy"></a></p>
           </li>
           </ol>
-          <h3 id="next-steps">Next steps:</h3>
+          <h3 id="next-steps" tabindex="-1">Next steps:</h3>
           <p>Aside from working on my drafting skills and getting my technical vocabulary up to standard, I will be focusing on hybrid methods of code computation and timestep integration, keeping in mind and subsequently dealing with the adaptive timestep collapse and the energy drift-cum-loss situation.</p>
           <p><strong>COLLISON AND COLLISIONLESS</strong> systems will both be tackled and dealt with from now on. Softened gravity baseline is to be removed completely other than when dealing with purely collisionless systems. <em>Kustaanheimo–Stiefel (KS) transformations, chain regularization, and Bulirsch–Stoer or Hermite schemes</em> handle tight binaries and multi-body encounters without softening artifacts, so will look into these one by one.</p>
           <p>Hardware acceleration using GPU optimisation techniques (tiling with shared memory kernels) and employing SIMT for increasing parallel workload efficiency remains the very next objective, at least for the near future. Whether it works out or not, i will be redesigning the trees to be cache friendly for faster offloading. I want to cut pointer chasing and improve load balance across the distribution, maybe work with Array backed/Linearized Trees??</p>
